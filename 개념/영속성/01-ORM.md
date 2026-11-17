@@ -27,12 +27,14 @@
 - 연관된 객체(member 등)는 쿼리를 또 날려서 직접 채워야 한다.
 
 ```java
-String sql = "SELECT id, status, member_id FROM orders WHERE id = ?";
-PreparedStatement ps = conn.prepareStatement(sql);
-ps.setLong(1, orderId);
-ResultSet rs = ps.executeQuery();
-rs.next();
-Order order = new Order(rs.getLong("id"), rs.getString("status"));
+public Order findOrder(Connection conn, Long orderId) throws SQLException {
+    String sql = "SELECT id, status, member_id FROM orders WHERE id = ?";
+    PreparedStatement ps = conn.prepareStatement(sql);
+    ps.setLong(1, orderId);
+    ResultSet rs = ps.executeQuery();
+    rs.next();
+    return new Order(rs.getLong("id"), rs.getString("status"));
+}
 ```
 
 ### ORM을 쓸 때 (JPA)
